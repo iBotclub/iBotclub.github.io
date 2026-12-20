@@ -98,6 +98,7 @@ dialog {background:var(--paper);color:var(--ink);border:none;padding:20px;width:
 dialog::backdrop {background:#0b0c0dc9}
 dialog video {max-height:60dvh;background:black}
 dialog form {margin-bottom:12px}
+#reel form {justify-content:flex-end}
 .chapters {padding-top:16px}
 .chapters button {text-decoration:underline;text-underline-offset:5px;min-height:36px}
 @media(max-width:1080px){
