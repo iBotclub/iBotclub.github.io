@@ -35,7 +35,7 @@
 - name: Tejas Arjuna
   email: ee25b146@smail.iitm.ac.in
   image: Tejas.jpg
-  linkedin: https://drive.google.com/open?id=1nTU3x7x-UcihHQRFBo1r3o168T6UVeFj
+  profile: https://drive.google.com/open?id=1nTU3x7x-UcihHQRFBo1r3o168T6UVeFj
 
 # Position 7
 - name: Aadya Kumar
@@ -120,7 +120,7 @@
 - name: Pragadish Arjun V
   email: pragadisharjun275@gmail.com
   image: Pragadish.jpg
-  linkedin: https://drive.google.com/open?id=115ymrBplxjG8Dnuq3tGErCCv-UrToBCN
+  profile: https://drive.google.com/open?id=115ymrBplxjG8Dnuq3tGErCCv-UrToBCN
 
 # Position 21
 - name: Vakhin S
@@ -156,18 +156,18 @@
 - name: Pranav Ravisankar
   email: ee25b100@smail.iitm.ac.in
   image: Pranav.jpg
-  linkedin: https://drive.google.com/open?id=1bhjCRtJl2Baq1g5MYNIwsJFbrrOWz5OO
+  profile: https://drive.google.com/open?id=1bhjCRtJl2Baq1g5MYNIwsJFbrrOWz5OO
 
 # Position 27
 - name: Nikhil Guha
   email: ee25b092@smail.iitm.ac.in
-  image: Nikhil.jpg
+  image: null
   linkedin: 
 
 # Position 28
 - name: Sarveshwar SD
   email: ee25b119@smail.iitm.ac.in
-  image: Sarveshwar.jpg
+  image: null
   linkedin: https://www.linkedin.com/in/sarveshwar-sd-2b6b68368/
 
 # Position 29
@@ -204,61 +204,4 @@
 - name: Vishnu Joshi
   email: mm25b052@smail.iitm.ac.in
   image: Vishnu.jpg
-  linkedin: 
-
-# Placeholder entries for remaining positions (35-45)
-
-- name: Deputy Coordinator 35
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 36
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 37
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 38
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 39
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 40
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 41
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 42
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 43
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 44
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
-  linkedin: 
-
-- name: Deputy Coordinator 45
-  email: placeholder@smail.iitm.ac.in
-  image: placeholder.jpg
   linkedin:

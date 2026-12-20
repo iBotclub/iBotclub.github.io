@@ -1,0 +1,18 @@
+<div class="people">
+  {% for person in people %}
+  <article>
+    {% if person.image contains '/' %}
+    <img loading="lazy" src="{{ person.image | relative_url }}" alt="{{ person.name | escape }}">
+    {% elsif person.image %}
+    {% assign portrait = person.image | split: '.' | first %}
+    <img loading="lazy" src="{{ '/assets/images/portraits/' | append: portrait | append: '.webp' | relative_url }}" alt="{{ person.name | escape }}">
+    {% else %}<div class="initial" aria-hidden="true">{{ person.name | slice: 0 }}</div>{% endif %}
+    <h3>{{ person.name }}</h3>
+    <div>{% if person.email %}<a href="mailto:{{ person.email }}">Email ↗</a>{% endif %}
+    {% if person.linkedin %}<a href="{{ person.linkedin | escape }}">LinkedIn ↗</a>{% endif %}
+    {% if person.profile %}<a href="{{ person.profile | escape }}">Profile ↗</a>{% endif %}
+    {% if person.instagram %}<a href="{{ person.instagram }}">Instagram ↗</a>{% endif %}
+    {% if person.github %}<a href="{{ person.github }}">GitHub ↗</a>{% endif %}</div>
+  </article>
+  {% endfor %}
+</div>

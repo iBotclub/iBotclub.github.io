@@ -1,18 +1,17 @@
 ---
+style: blog
+summary: "What would it take for a robot to imagine several possible futures before it moves? A look at embodied AI and world models."
+date: 2025-07-29
 layout: post
 title: "How Robotics Learn to Imagine: World Models and Embodied AI"
 comments: true
-author: Aadarsh Ram + Krish Yadav
+author: Aadarsh Ram & Krish Yadav
 excerpt_separator: <!--more-->
 ---
-t’s late at night, and you’re walking through a quiet street. Suddenly, you hear the distant bark of a dog and spot a shadow darting behind a parked car. Instinctively, you pause, your mind racing through possibilities — is it a stray, a person, or just the wind?
+It’s late at night, and you’re walking through a quiet street. Suddenly, you hear the distant bark of a dog and spot a shadow darting behind a parked car. Instinctively, you pause, your mind racing through possibilities — is it a stray, a person, or just the wind?
 In that split second, your brain has imagined several futures, helping you decide your next move. But what if you were a robot? Would you have stopped, or walked straight ahead?
 <!--more-->
 
-# How Robotics Learn to Imagine  
-## World Models and Embodied AI  
-
----
 
 ## 1. Introduction: Can Robots Daydream?
 

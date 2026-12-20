@@ -1,11 +1,12 @@
 ---
+style: blog
+summary: "How language models help robots interpret an ambiguous instruction, break a task into steps and explain a decision."
 layout: post
 title: "Are We There Yet? The ChatGPT Moment for Robotics"
 date: 2025-12-05 09:00:00 +0530
 categories: blog
-tags: [AI, writing, comparison]
-author: iBot Club
-excerpt: "A short exploration of differences between human and ChatGPT writing — strengths, weaknesses, and when to use each."
+tags: [AI, robotics]
+author: Aadarsh & Krishna
 ---
 
 
@@ -38,8 +39,8 @@ Large Language Models (LLMs) like GPT are transforming robotics from rigid, rule
 
 <p><a href="{{ '/assets/pdfs/Blog - _Are We There Yet_ The ChatGPT Moment for Robotics_.pdf' | relative_url }}" target="_blank" rel="noopener">Open PDF</a></p>
 
-<object data="{{ '/assets/pdfs/Blog - _Are We There Yet_ The ChatGPT Moment for Robotics_.pdf' | relative_url }}" type="application/pdf" width="100%" height="800px">
-	<p>Your browser does not support PDFs. <a href="{{ '/assets/pdfs/your-file.pdf' | relative_url }}">Download the PDF</a>.</p>
+<object title="Full robotics essay" data="{{ '/assets/pdfs/Blog - _Are We There Yet_ The ChatGPT Moment for Robotics_.pdf' | relative_url }}" type="application/pdf" width="100%" height="800px">
+	<p>Your browser does not support PDFs. <a href="{{ '/assets/pdfs/Blog - _Are We There Yet_ The ChatGPT Moment for Robotics_.pdf' | relative_url }}">Download the PDF</a>.</p>
 </object>
 
 

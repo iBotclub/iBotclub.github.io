@@ -1,0 +1,55 @@
+- id: grasp
+  name: GRASP
+  image: grasp.jpg
+  team: true
+  description: The team explored how a robot can translate camera images into arm movements. Simulated and physical pick-and-place setups let members compare visuomotor policies based on robotics foundation models.
+- id: pathblazer
+  name: PathBlazer
+  team: true
+  image: pathblazer.jpg
+  description: PathBlazer combined reinforcement learning and sensor fusion to navigate an unfamiliar building without a map, accounting for people and obstacles along the route.
+- id: handy
+  name: HANDy
+  team: true
+  image: handy.jpg
+  description: Students designed an articulated arm and worked out how each joint must move to bring the end of the arm to a target position in real time.
+- id: morph
+  name: MORPH
+  team: true
+  image: morph.jpg
+  description: The team studied how a gripper could change its shape and the force it applies to hold objects of different sizes and shapes.
+- id: biogrip
+  name: BioGrip
+  team: true
+  image: biogrip.jpg
+  description: BioGrip explored how to use muscle and brain signals to control a robotic arm, combining EMG and EEG processing with machine learning and a kinematic model.
+- id: samvid
+  name: SAMVID
+  team: true
+  image: samvid.jpg
+  description: Built with O.P. Jindal Global University for its Constitution Museum, SAMVID uses path planning and speech synthesis to guide visitors. It won Best Hardware Project at the 2023 CFI Open House.
+- id: chetak
+  name: Chetak
+  team: true
+  image: chetak.jpg
+  description: For Robocon 2025, Team Chetak worked on autonomous navigation, precise mechanical tasks and how to change strategy during a match within the competition rules.
+- id: cobalt
+  name: CoBALT
+  image: cobalt.jpg
+  description: To study order handling in a warehouse, the team simulated three robots planning routes together and built one working prototype.
+- id: mine
+  name: M.I.N.E.
+  image: praskash.png
+  description: The team proposed a remotely deployable robot for landmine detection and disposal to reduce the time people spend near unexploded devices.
+- id: krishika
+  name: Krishaka
+  image: krishika.jpg
+  description: This agricultural robot began as an Inter IIT Tech Meet entry. It can weed, plough, sow and apply fertiliser. The project went on to incubation at Nirmaan.
+- id: amogh
+  name: Amogh
+  image: amogh.jpg
+  description: Built in under a year, this autonomous underwater vehicle placed ninth among more than 30 teams at the Singapore Autonomous Underwater Vehicle Challenge.
+- id: beach-cleaning
+  name: Beach Cleaning Bot
+  image: beach-cleaning.jpg
+  description: The robot sieves sand and collects litter on Chennai’s beaches. A Raspberry Pi, sonar sensors and a GPS boundary keep it within a designated area.

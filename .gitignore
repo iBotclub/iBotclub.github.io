@@ -2,5 +2,7 @@
 .jekyll-cache/
 Gemfile.lock
 docs/
+_site/
+node_modules/
 vendor/
 temp.txt

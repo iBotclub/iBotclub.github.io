@@ -1,184 +1,65 @@
 ---
-title: Home
+title: Student Robotics
 layout: default
 style: home
 ---
-
-<!-- Hero Section -->
-<section class="hero-section">
-  <div class="hero-background">
-    <div class="hero-grid"></div>
-    <div class="hero-glow"></div>
-  </div>
-  
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="badge-dot"></span>
-      <span>IIT Madras Robotics Club</span>
-    </div>
-    
-    <h1 class="hero-title">
-      Building the Future with
-      <span class="gradient-text">Robotics</span>
-    </h1>
-    
-    <p class="hero-description">
-      We're a student-powered community of makers, coders, and dreamers pushing the boundaries 
-      of robotics and automation. From AI-driven bots to bio-interfacing arms, we turn wild ideas into reality.
-    </p>
-    
-    <div class="hero-cta">
-      <a href="#about" class="btn btn-primary">
-        <span>Explore Our Work</span>
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-      <a href="/projects/" class="btn btn-outline">
-        <span>View Projects</span>
-      </a>
-    </div>
-    
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-value">50+</div>
-        <div class="stat-label">Active Members</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <div class="stat-value">15+</div>
-        <div class="stat-label">Projects</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <div class="stat-value">100+</div>
-        <div class="stat-label">Events Hosted</div>
+<section class="hero">
+  <div class="wrap hero-layout">
+    <div class="intro">
+      <p class="label">Centre for Innovation <span>/</span> Est. 2008</p>
+      <h1>Robotics at<br>IIT Madras<span>.</span></h1>
+      <p>We’re iBot, a student-run robotics club. From bipedal robots to autonomous drones, we design, build and test our own machines.</p>
+      <div class="actions">
+        <a class="btn primary" href="{{ '/projects/' | relative_url }}">Explore projects <span aria-hidden="true">→</span></a>
+        <a class="play" href="{{ '/assets/images/Projects -26-27/ibot-reel.mp4' | relative_url }}" data-reel="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z" fill="currentColor" stroke="none"/></svg> View Showcase </a>
       </div>
     </div>
-  </div>
-  
-  <div class="hero-image">
-    <div class="robot-illustration">
-      <div class="robot-glow"></div>
-      <span class="robot-icon">🤖</span>
-    </div>
-  </div>
-  
-  <div class="scroll-indicator">
-    <div class="mouse">
-      <div class="wheel"></div>
-    </div>
-    <span>Scroll to explore</span>
+    <figure class="gallery" aria-label="Club photographs">
+      <div class="plate">
+        <img fetchpriority="high" width="1600" height="1200" src="{{ '/assets/images/background/rover.webp' | relative_url }}" alt="Wheeled robot with exposed electronics and articulated legs on the workshop floor" data-caption="Wheeled robot prototype">
+        <img hidden loading="lazy" src="{{ '/assets/images/attachments/crowd_work.jpeg' | relative_url }}" alt="Students working together in the robotics workshop" data-caption="Inside the workshop">
+        <img hidden loading="lazy" src="{{ '/assets/images/attachments/climb_at_expo.jpg' | relative_url }}" alt="Team Climb presenting at the Research Conclave" data-caption="Team Climb at Research Conclave">
+        <img hidden loading="lazy" src="{{ '/assets/images/attachments/vyuha_board.jpg' | relative_url }}" alt="Custom Vyuha PCB board" data-caption="Vyuha custom PCB board">
+        <img hidden loading="lazy" src="{{ '/assets/images/attachments/coords.jpg' | relative_url }}" alt="iBot Club coordinators" data-caption="Club coordinators">
+        <img hidden loading="lazy" src="{{ '/assets/images/attachments/deputy_coords.jpg' | relative_url }}" alt="iBot Club deputy coordinators" data-caption="Deputy coordinators">
+        <img hidden loading="lazy" src="{{ '/assets/images/attachments/falcon.jpg' | relative_url }}" alt="Team Falcon at the workshop" data-caption="Team Falcon">
+        <img hidden loading="lazy" src="{{ '/assets/images/attachments/regensis.jpg' | relative_url }}" alt="Team Regensis" data-caption="Team Regensis">
+      </div>
+      <figcaption>
+        <span aria-live="polite"><b>Fig. 01</b><span>Wheeled robot prototype</span></span>
+        <button class="square" data-step="-1" aria-label="Previous photograph">←</button>
+        <button class="square" data-step="1" aria-label="Next photograph">→</button>
+      </figcaption>
+    </figure>
   </div>
 </section>
-
-<!-- About Section -->
-<section id="about" class="about-section">
-  <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">About <span class="gradient-text">iBot Club</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">Innovation • Collaboration • Excellence</p>
-    </div>
-    
-    <div class="about-grid">
-      <div class="about-content">
-        <p class="about-lead">
-          <strong>iBot Club</strong> is the official robotics club of <strong>IIT Madras</strong> — 
-          a playground for makers, coders, and dreamers building everything from AI-driven bots to bio-interfacing arms.
-        </p>
-        
-        <p class="about-text">
-          We're a <span class="highlight">student-powered</span> community that believes in hands-on learning, 
-          wild ideas, and the spirit of collaboration. Whether you're hacking your first bot, exploring computer vision, 
-          or leading a team at <span class="highlight">Robocon</span> or <span class="highlight">Inter-IIT Tech Meet</span>, 
-          you'll find your tribe here.
-        </p>
-        
-        <p class="about-text">
-          We host workshops, innovation sprints, and showcase at <span class="highlight">Shaastra</span> and 
-          <span class="highlight">Open House</span>. If you want to build, learn, and push the boundaries of robotics, 
-          <strong>this is your launchpad.</strong>
-        </p>
-      </div>
-      
-      <div class="about-features">
-        <div class="feature-card">
-          <div class="feature-icon">🎯</div>
-          <h3>Our Mission</h3>
-          <p>Empower students to explore cutting-edge robotics and create innovative solutions for real-world challenges.</p>
-        </div>
-        
-        <div class="feature-card">
-          <div class="feature-icon">💡</div>
-          <h3>Innovation First</h3>
-          <p>We foster a culture of experimentation, learning from failures, and celebrating breakthroughs.</p>
-        </div>
-        
-        <div class="feature-card">
-          <div class="feature-icon">🤝</div>
-          <h3>Community Driven</h3>
-          <p>Built by students, for students. Everyone contributes, everyone learns, everyone grows together.</p>
-        </div>
-      </div>
-    </div>
+{% assign builds = site.data.projects | default: projects %}
+<section class="wrap block">
+  <div class="section-head"><h2>Current projects</h2><a class="more" href="{{ '/projects/' | relative_url }}">View all projects <span>→</span></a></div>
+  <div class="previews">
+    {% for build in builds limit:3 %}
+    <a href="{{ '/projects/' | relative_url }}#{{ build.id }}">
+      <img src="{{ build.image | relative_url }}" alt="{{ build.alt }}" loading="lazy">
+      <small>{{ build.field }}</small>
+      <h3>{{ build.name }} <span>↗</span></h3><p>{{ build.brief }}</p>
+    </a>
+    {% endfor %}
   </div>
 </section>
-
-<!-- Highlights Section -->
-<section class="highlights-section">
-  <div class="container-wide">
-    <div class="section-header">
-      <h2 class="section-title">What Makes Us <span class="gradient-text">Unique</span></h2>
-      <div class="section-divider"></div>
-    </div>
-    
-    <div class="highlights-grid">
-      <div class="highlight-card">
-        <div class="highlight-icon-wrapper">
-          <div class="highlight-icon">🏆</div>
-        </div>
-        <h3>Competition Excellence</h3>
-        <p>Competing and winning at national and international robotics competitions including Robocon, Inter-IIT, and more.</p>
-      </div>
-      
-      <div class="highlight-card">
-        <div class="highlight-icon-wrapper">
-          <div class="highlight-icon">🔬</div>
-        </div>
-        <h3>Research & Development</h3>
-        <p>Working on cutting-edge projects in AI, computer vision, autonomous systems, and advanced manipulation.</p>
-      </div>
-      
-      <div class="highlight-card">
-        <div class="highlight-icon-wrapper">
-          <div class="highlight-icon">🎓</div>
-        </div>
-        <h3>Learning Workshops</h3>
-        <p>Regular workshops, tutorials, and hands-on sessions covering everything from basics to advanced robotics.</p>
-      </div>
-      
-      <div class="highlight-card">
-        <div class="highlight-icon-wrapper">
-          <div class="highlight-icon">🚀</div>
-        </div>
-        <h3>Industry Connect</h3>
-        <p>Collaborations with leading robotics companies and exposure to real-world industry applications.</p>
-      </div>
-    </div>
+<section class="tint">
+  <div class="wrap block split">
+    <img src="{{ '/assets/images/attachments/crowd_work.jpeg' | relative_url }}" loading="lazy" alt="Students working together in the robotics workshop">
+    <div><p class="label">The club</p><h2>Learning in the workshop</h2>
+    <p>We work across mechanical design, electronics and software at the Centre for Innovation. Members teach each other how to design a board, model a joint in CAD and debug the code that makes it move.</p>
+    <div class="actions"><a class="more" href="{{ '/team/' | relative_url }}">Meet the team <span>→</span></a><a class="more" href="{{ '/events/' | relative_url }}">Club events <span>→</span></a></div></div>
   </div>
 </section>
-
-<!-- CTA Section -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-content">
-      <h2>Ready to Start Your Robotics Journey?</h2>
-      <p>Join us and be part of something extraordinary. Whether you're a beginner or an expert, there's a place for you.</p>
-      <div class="cta-buttons">
-        <a href="/team/" class="btn btn-primary">Meet the Team</a>
-        <a href="/events/" class="btn btn-outline">Upcoming Events</a>
-      </div>
-    </div>
-  </div>
+<section class="wrap block">
+  <div class="section-head"><h2>Selected milestones</h2><a class="more" href="{{ '/achievements/' | relative_url }}">All achievements <span>→</span></a></div>
+  {% assign records = site.data.achievements | default: achievements %}
+  {% for record in records %}{% if record.featured %}
+  {% assign milestone_image = record.image | default: "placeholder.svg" %}
+  <a class="line milestone" href="{{ '/achievements/' | relative_url }}#{{ record.id }}"><img loading="lazy" src="{{ '/assets/images/' | append: milestone_image | relative_url }}" alt="{{ record.title }}{% unless record.image %} placeholder image{% endunless %}"><small>{{ record.year }}</small><h3>{{ record.title }}</h3><span>↗</span></a>
+  {% endif %}{% endfor %}
 </section>
+{% include reel.html %}

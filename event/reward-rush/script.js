@@ -142,17 +142,17 @@ function setupEventListeners() {
     });
 
     refreshDataBtn.addEventListener('click', () => {
-        refreshDataBtn.textContent = '⏳ Refreshing...';
+        refreshDataBtn.textContent = 'Refreshing…';
         refreshDataBtn.disabled = true;
         if (USE_GITHUB_STORAGE) {
             loadFromGitHub();
             setTimeout(() => {
-                refreshDataBtn.textContent = '🔄 Refresh';
+                refreshDataBtn.textContent = 'Refresh';
                 refreshDataBtn.disabled = false;
             }, 2000);
         } else {
             renderLeaderboard();
-            refreshDataBtn.textContent = '🔄 Refresh';
+            refreshDataBtn.textContent = 'Refresh';
             refreshDataBtn.disabled = false;
         }
     });
@@ -164,14 +164,6 @@ function setupEventListeners() {
     });
     closeFullLeaderboard.addEventListener('click', () => closeModal(fullLeaderboardModal));
 
-    // Close modal on background click
-    [adminModal, adminPanelModal, fullLeaderboardModal].forEach(modal => {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal(modal);
-        });
-    });
-
-    // Admin Login
     adminLoginForm.addEventListener('submit', handleAdminLogin);
 
     // Admin Actions
@@ -188,7 +180,8 @@ function setupEventListeners() {
 
 // Data Management
 function loadData() {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    let stored;
+    try { stored = localStorage.getItem(STORAGE_KEY); } catch { return; }
     if (stored) {
         try {
             participants = JSON.parse(stored);
@@ -246,12 +239,13 @@ function loadFromGitHub() {
         .then(data => {
             if (data.participants && Array.isArray(data.participants)) {
                 participants = data.participants;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(participants));
+                document.getElementById('sampleNotice').hidden = data.sample !== true;
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(participants)); } catch {}
                 console.log('✅ Loaded from GitHub:', participants.length, 'participants');
                 renderLeaderboard();
                 const remoteTimestamp = data.lastUpdated || null;
                 const formatted = formatLastUpdated(remoteTimestamp);
-                setLastUpdatedLabel(`GitHub Pages: ${formatted}`, remoteTimestamp || 'No lastUpdated provided.');
+                setLastUpdatedLabel(`${formatted}`, remoteTimestamp || 'No lastUpdated provided.');
             } else {
                 console.log('⚠️ No participants in GitHub data');
                 renderLeaderboard();
@@ -280,17 +274,17 @@ function saveData() {
 }
 
 function showGitHubUpdateInstructions() {
-    const modal = document.createElement('div');
+    const modal = document.createElement('dialog');
     modal.className = 'modal active';
     modal.style.zIndex = '10000';
     modal.innerHTML = `
         <div class="modal-content modal-small">
             <div class="modal-header">
                 <h2>🔄 Sync to GitHub</h2>
-                <button class="close-btn" onclick="this.closest('.modal').remove()">&times;</button>
+                <button class="close-btn" onclick="this.closest('.modal').close()">&times;</button>
             </div>
             <div class="modal-body">
-                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--primary-color);">
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--accent);">
                     ⚠️ IMPORTANT: Changes only sync when you update GitHub!
                 </p>
                 <div style="background: #fff3cd; border-left: 4px solid #f59e0b; padding: 1rem; margin-bottom: 1rem; border-radius: 0.5rem;">
@@ -306,9 +300,9 @@ function showGitHubUpdateInstructions() {
                     <li><strong>Step 5:</strong> Scroll to bottom → Click green "Commit changes" button</li>
                     <li><strong>Wait 1-2 minutes</strong> → Data syncs to all devices!</li>
                 </ol>
-                <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
-                    <p style="font-size: 0.875rem; color: var(--text-secondary); margin: 0;">
-                        💡 <strong>On other devices:</strong> Click the "🔄 Refresh" button to see updated data immediately.
+                <div style="background: var(--tint); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                    <p style="font-size: 0.875rem; color: var(--dim); margin: 0;">
+                        💡 <strong>On other devices:</strong> Click the "Refresh" button to see updated data immediately.
                     </p>
                 </div>
                 <button onclick="exportDataForGitHub(); this.textContent='✅ Exported & Copied!'; this.style.background='#10b981';" class="btn-primary" style="width: 100%; margin-bottom: 0.5rem;">
@@ -317,13 +311,15 @@ function showGitHubUpdateInstructions() {
                 <button onclick="window.open('https://github.com/rishik103/RL-competition/edit/main/data.json', '_blank')" class="btn-secondary" style="width: 100%; margin-bottom: 0.5rem;">
                     🔗 Open GitHub Editor
                 </button>
-                <button onclick="this.closest('.modal').remove()" class="btn-secondary" style="width: 100%;">
+                <button onclick="this.closest('.modal').close()" class="btn-secondary" style="width: 100%;">
                     Close
                 </button>
             </div>
         </div>
     `;
     document.body.appendChild(modal);
+    modal.onclose = () => modal.remove();
+    modal.showModal();
 }
 
 function exportDataForGitHub() {
@@ -356,7 +352,8 @@ function exportDataForGitHub() {
 }
 
 function checkAdminAuth() {
-    const auth = sessionStorage.getItem(ADMIN_AUTH_KEY);
+    let auth;
+    try { auth = sessionStorage.getItem(ADMIN_AUTH_KEY); } catch { return; }
     if (auth === 'true') {
         isAdminLoggedIn = true;
         adminBtn.textContent = 'Admin Panel';
@@ -383,7 +380,7 @@ function handleSearch(e) {
     if (results.length > 0) {
         displaySearchResults(results);
     } else {
-        searchResult.innerHTML = '<p style="color: var(--text-secondary);">No teams found matching your search.</p>';
+        searchResult.innerHTML = '<p style="color: var(--dim);">No teams found matching your search.</p>';
         searchResult.style.display = 'block';
     }
 }
@@ -443,7 +440,7 @@ function renderFullLeaderboard() {
         createLeaderboardItemHTML(participant, index + 1)
     ).join('');
 
-    fullLeaderboardContainer.innerHTML = html || '<p style="text-align: center; color: var(--text-secondary);">No participants yet.</p>';
+    fullLeaderboardContainer.innerHTML = html || '<p style="text-align: center; color: var(--dim);">No participants yet.</p>';
 }
 
 function createLeaderboardItemHTML(participant, rank) {
@@ -490,15 +487,15 @@ function renderAdminTable() {
     const tbody = document.getElementById('adminTableBody');
 
     if (sorted.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-secondary);">No participants yet. Add one to get started!</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--dim);">No participants yet. Add one to get started!</td></tr>';
         return;
     }
 
     tbody.innerHTML = sorted.map((participant, index) => {
         const actualIndex = participants.findIndex(p => p.teamId === participant.teamId);
         const repoDisplay = participant.hfRepo ? 
-            `<a href="${participant.hfRepo}" target="_blank" style="color: var(--primary-color);">Link</a>` : 
-            '<span style="color: var(--text-secondary);">—</span>';
+            `<a href="${participant.hfRepo}" target="_blank" style="color: var(--accent);">Link</a>` : 
+            '<span style="color: var(--dim);">—</span>';
 
         return `
             <tr>
@@ -628,13 +625,11 @@ function importData(e) {
 
 // Modal Helpers
 function openModal(modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    modal.showModal();
 }
 
 function closeModal(modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = 'auto';
+    modal.close();
 }
 
 // Utility

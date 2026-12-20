@@ -1,0 +1,11 @@
+{% assign author_name = author | default: page.author %}
+{% if is_article %}{% assign back = '/articles/' %}{% else %}{% assign back = '/blog/' %}{% endif %}
+<article class="wrap reading">
+  <header>
+    <a class="more" href="{{ back | relative_url }}">← {% if is_article %}Articles{% else %}Blog{% endif %}</a>
+    <h1>{{ title | default: page.title | escape }}</h1>
+    <p>{% if author_name %}{{ author_name }} &nbsp; · &nbsp; {% endif %}{{ date | default: page.date | date: "%d %b %Y" }}</p>
+  </header>
+  <div class="prose">{{ content }}</div>
+  <a class="more" href="{{ back | relative_url }}">← Back to {% if is_article %}articles{% else %}blog{% endif %}</a>
+</article>

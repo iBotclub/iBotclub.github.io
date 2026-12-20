@@ -1,0 +1,11 @@
+<div class="writing">
+  {% for entry in entries %}
+  <a class="story" href="{{ entry.url | relative_url }}">
+    <small>{{ entry.date | date: "%d %b %Y" }}</small>
+    <div><h2>{{ entry.title | escape }}</h2>
+      <p>{{ entry.summary | default: entry.excerpt | strip_html | truncatewords: 40 }}</p>
+      {% if entry.author %}<div class="byline">{{ entry.author }}</div>{% endif %}
+    </div><span aria-hidden="true">↗</span>
+  </a>
+  {% endfor %}
+</div>

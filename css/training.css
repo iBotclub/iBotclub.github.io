@@ -1,0 +1,18 @@
+.training {max-width:980px}
+.training h1 {margin-top:28px}
+.training nav,.dates {display:flex;gap:18px;flex-wrap:wrap;margin-top:24px}
+.training nav a {text-decoration:underline}
+.training section {padding-bottom:var(--space)}
+.training h2,.training h3 {margin-bottom:24px}
+.training h3 {margin-top:32px}
+.training details {border-top:1px solid var(--rule)}
+.training details p {margin-bottom:18px}
+.training summary {padding:16px 0;font-weight:600;cursor:pointer}
+.training summary:hover,.training summary::marker {color:var(--accent)}
+.training small {display:inline-block;min-width:110px}
+.dates div {flex:1 1 175px;padding-top:12px;border-top:3px solid var(--accent)}
+.weights {margin-top:24px}
+.weights label {display:grid;grid-template-columns:2fr 3fr auto;align-items:center;gap:16px;margin-block:10px}
+.weights meter {width:100%;min-width:0}
+.weights meter::-webkit-meter-optimum-value {background:var(--accent)}
+@media(max-width:540px){.training small{display:block}.weights label {grid-template-columns:1fr 1fr auto}}

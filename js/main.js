@@ -1,124 +1,84 @@
-// Main JavaScript for iBot Website
+const theme = document.querySelector('#themeToggle');
+function updateTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  theme.setAttribute('aria-pressed', String(dark));
+  theme.title = dark ? 'Use light mode' : 'Use dark mode';
+}
+updateTheme();
+theme.onclick = () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('ibot-theme', next); } catch {}
+  updateTheme();
+};
 
-// Mobile menu toggle
-const navToggle = document.getElementById('navToggle');
-const navMenu = document.getElementById('navMenu');
+const menuButton = document.querySelector('#navToggle');
+function closeMenu() { menuButton.setAttribute('aria-expanded', 'false'); }
+menuButton.onclick = () => menuButton.setAttribute('aria-expanded', String(menuButton.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', e => { if (!menuButton.contains(e.target)) closeMenu(); });
+document.addEventListener('focusin', e => { if (!e.target.closest('.topbar')) closeMenu(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+matchMedia('(max-width:900px)').addEventListener('change', closeMenu);
 
-if (navToggle && navMenu) {
-  navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    navToggle.classList.toggle('active');
-    document.body.classList.toggle('menu-open');
-  });
-
-  // Close menu when clicking outside
-  document.addEventListener('click', (e) => {
-    if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
-      navMenu.classList.remove('active');
-      navToggle.classList.remove('active');
-      document.body.classList.remove('menu-open');
-    }
-  });
-
-  // Close menu when clicking a link
-  const navLinks = navMenu.querySelectorAll('.nav-link');
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('active');
-      navToggle.classList.remove('active');
-      document.body.classList.remove('menu-open');
-    });
-  });
+const gallery = document.querySelector('.gallery');
+if (gallery) {
+  const pictures = [...gallery.querySelectorAll('img')];
+  let active = 0;
+  const show = step => {
+    active = (active + step + pictures.length) % pictures.length;
+    pictures.forEach((pic, i) => pic.hidden = i !== active);
+    gallery.querySelector('b').textContent = 'Fig. ' + String(active + 1).padStart(2, '0');
+    gallery.querySelector('figcaption span span').textContent = pictures[active].dataset.caption;
+  };
+  let timer = setInterval(() => show(1), 2500);
+  const resetTimer = () => {
+    clearInterval(timer);
+    timer = setInterval(() => show(1), 2500);
+  };
+  for (const button of gallery.querySelectorAll('[data-step]')) {
+    button.onclick = () => {
+      show(Number(button.dataset.step));
+      resetTimer();
+    };
+  }
+  gallery.addEventListener('mouseenter', () => clearInterval(timer));
+  gallery.addEventListener('mouseleave', resetTimer);
 }
 
-// Add scroll effect to header
-let lastScroll = 0;
-const header = document.querySelector('.main-header');
-
-if (header) {
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll > 100) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-    
-    lastScroll = currentScroll;
-  });
-}
-
-// Scroll to top functionality
-const scrollToTopBtn = document.getElementById('scrollToTop');
-
-if (scrollToTopBtn) {
-  window.addEventListener('scroll', () => {
-    if (window.pageYOffset > 300) {
-      scrollToTopBtn.classList.add('visible');
-    } else {
-      scrollToTopBtn.classList.remove('visible');
-    }
-  });
-
-  scrollToTopBtn.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-}
-
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const href = this.getAttribute('href');
-    if (href !== '#' && href.length > 1) {
+const reel = document.querySelector('#reel');
+if (reel) {
+  const video = reel.querySelector('video');
+  document.querySelectorAll('[data-reel]').forEach(link => {
+    link.onclick = e => {
       e.preventDefault();
-      const target = document.querySelector(href);
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    }
+      if (!reel.open) reel.showModal();
+      video.currentTime = Number(link.dataset.reel);
+      video.play().catch(() => video.focus());
+    };
   });
+  reel.onclose = () => video.pause();
+}
+
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('click', e => {
+    const rect = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < rect.left || e.clientX > rect.right ||
+        e.clientY < rect.top || e.clientY > rect.bottom)) dialog.close();
+  });
+}
+
+document.querySelectorAll('[data-team]').forEach(button => {
+  button.onclick = () => document.getElementById('team-' + button.dataset.team).showModal();
 });
 
-// Project card accordion functionality
-document.addEventListener('DOMContentLoaded', () => {
-  const projectCards = document.querySelectorAll('.project-card');
-  
-  projectCards.forEach(card => {
-    const button = card.querySelector('.project-title');
-    const panel = card.querySelector('.panel');
-    
-    if (button && panel) {
-      button.addEventListener('click', () => {
-        // Toggle expanded state
-        const isExpanded = card.classList.contains('expanded');
-        
-        // Close all other cards
-        projectCards.forEach(otherCard => {
-          if (otherCard !== card) {
-            otherCard.classList.remove('expanded');
-          }
-        });
-        
-        // Toggle current card
-        if (!isExpanded) {
-          card.classList.add('expanded');
-          button.setAttribute('aria-expanded', 'true');
-        } else {
-          card.classList.remove('expanded');
-          button.setAttribute('aria-expanded', 'false');
-        }
-      });
-      
-      // Set initial aria attributes
-      button.setAttribute('aria-expanded', 'false');
-      button.setAttribute('role', 'button');
-    }
-  });
-});
+function openLinkedProject() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('details.past')) target.open = true;
+}
+window.addEventListener('hashchange', openLinkedProject);
+openLinkedProject();

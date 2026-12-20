@@ -1,0 +1,59 @@
+- id: regensis
+  name: Regensis
+  field: Neural interfaces
+  image: /assets/images/Projects -26-27/regensis.jpg
+  alt: A student testing forearm electrodes at a workbench
+  brief: Can a robotic hand pick up the intent to reach and grasp from electrical signals in the body?
+  approach: We record brain activity with an EEG headset and muscle activity with forearm electrodes. A simulated hand in MuJoCo lets us study how groups of muscles move together.
+  progress: The team settled on electrode placement and began assembling the signal acquisition board. The mechanical wrist is still in design.
+  tools: EEG, EMG, ADS1299, MuJoCo, MyoSuite
+  start: 0
+- id: nexus
+  name: Nexus
+  field: Legged locomotion
+  image: /assets/images/Projects -26-27/nexus.jpg
+  alt: The actuators and wiring on the Nexus leg assembly
+  brief: A biped with 13 degrees of freedom learns to walk in simulation before we run the same controller on hardware.
+  approach: A spring between each motor and joint absorbs the impact of a footstep. Two encoders measure the difference between motor and joint motion so we can correct for gearbox play.
+  progress: The team trained a walking policy in simulation and assembled the lower torso with custom actuators and gearboxes. A ROS 2 bridge connects the policy to the hardware.
+  tools: ROS 2, MuJoCo, PPO, ODrive S1, ESP32
+  start: 28
+- id: prism
+  name: Prism
+  field: Manipulation
+  image: /assets/images/Projects -26-27/prism.jpg
+  alt: Club members working on the joints of the Prism arm
+  brief: A robotic arm plans how to reach an object without hitting obstacles on the way.
+  approach: We designed planetary gearboxes for the shoulder and elbow and use magnetic encoders to measure joint angles. The planner checks a path against objects around the arm.
+  progress: The team demonstrated pick-and-place planning around fixed obstacles in MoveIt 2. The next problem is predicting where a moving obstacle will be.
+  tools: MoveIt 2, ROS 2, OMPL, magnetic encoders
+  start: 36
+- id: falcon
+  name: Falcon
+  field: Aerial and ground autonomy
+  image: /assets/images/Projects -26-27/falcon.jpg
+  alt: A quadrotor navigating simulated obstacles in Gazebo
+  brief: A drone spots a target from above and sends a ground robot to its location.
+  approach: We test human detection and obstacle avoidance in Gazebo, then move waypoint control onto an F450 quadrotor. The two vehicles need to agree on the position of the target.
+  progress: Detection runs in simulation. The drone can take off and follow waypoints. A coordinated flight and rover run is the next milestone.
+  tools: PX4, ROS 2, Gazebo, YOLO, PPO, TD3
+  start: 8
+- id: climb
+  name: Climb
+  field: Inspection robotics
+  image: /assets/images/Projects -26-27/climb.jpg
+  alt: Side view of the Climb robot during a mobility test
+  brief: How can a robot find corrosion on a steel wall and record exactly where it found it?
+  approach: A belt drive and magnets hold the chassis against steel. The design pairs each ultrasonic reading with the robot’s estimated position to make a corrosion map.
+  progress: We simulated magnetic pull, tested sensors and followed fixed waypoints in Gazebo. The team is assembling the chassis for physical adhesion tests.
+  tools: Ultrasonic testing, ROS 2, Gazebo, Raspberry Pi
+  start: 32
+- id: vyuha
+  name: Vyuha
+  field: Swarm robotics
+  image: /assets/images/attachments/vyuha_board.jpg
+  alt: Custom Vyuha PCB board for swarm compute, wireless communication and UWB ranging
+  brief: A group of small robots needs to locate its neighbours indoors without GPS or a central controller.
+  approach: Each robot has a custom board for computing, wireless communication and power. Ultra-wideband signals measure distances between robots, even as the team works through reflections and blocked signals.
+  progress: The compute board is running and the team has verified its position estimator. Mesh network tests and the ranging board layout are under way.
+  tools: RP2350B, ESP32, UWB ranging, mesh networking, Ensemble EKF

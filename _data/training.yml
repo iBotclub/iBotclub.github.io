@@ -1,0 +1,80 @@
+- date: Nov 26-30
+  topic: 'Phase 0: VS Code + GitHub Setup & Environment Configuration'
+  track: Initialization
+  lead: Aryan
+  unit: Setup
+- date: Dec 1
+  topic: Tinkercad & Arduino Uno Basics
+  track: Electronics
+  lead: Krishna
+  unit: Electronics
+- date: Dec 5
+  topic: Wokwi & ESP32 Introduction
+  track: Electronics
+  lead: Krishna
+  unit: Electronics
+- date: Dec 9
+  topic: Motor Control & PID Fundamentals
+  track: Electronics
+  lead: Krishna
+  unit: Electronics
+- date: Dec 13
+  topic: Sensor Integration & Communication Protocols
+  track: Electronics
+  lead: Krishna
+  unit: Electronics
+- date: Dec 17
+  topic: Python Fundamentals + Engineering Mindset
+  track: Software
+  lead: Aryan
+  unit: Software Foundation
+- date: Dec 21
+  topic: NumPy & Pandas Deep Dive (Data Ops + Vectorization)
+  track: Software
+  lead: Aryan
+  unit: Software Foundation
+- date: Dec 25
+  topic: Computer Vision Foundations (OpenCV Core)
+  track: Software
+  lead: Aryan
+  unit: Software Foundation
+- date: Dec 29
+  topic: Mini CV Project + Real-time Inference Integration
+  track: Software
+  lead: Aryan
+  unit: Software Foundation
+- date: Jan 6
+  topic: Fusion 360 Sketching & 3D Modeling
+  track: Mechanical
+  lead: Parthiv
+  unit: Mechanical
+- date: Jan 10
+  topic: URDF Files & Joint Configuration
+  track: Mechanical
+  lead: Parthiv
+  unit: Mechanical
+- date: Jan 14
+  topic: CoppeliaSim Setup & Simulation (MiniConda)
+  track: Mechanical
+  lead: Parthiv
+  unit: Mechanical
+- date: Jan 18
+  topic: Linux Commands & OverTheWire Bandit (Lvl 1-10)
+  track: Software
+  lead: Rishik
+  unit: Advanced Software
+- date: Jan 22
+  topic: C++ Basics & Graph Theory Fundamentals
+  track: Software
+  lead: Vivek
+  unit: Advanced Software
+- date: Jan 26
+  topic: Dijkstra's & A* Pathfinding Algorithms
+  track: Software
+  lead: Vivek
+  unit: Advanced Software
+- date: Jan 30
+  topic: ROS Basics & Package Management
+  track: Software
+  lead: Rishik
+  unit: Advanced Software

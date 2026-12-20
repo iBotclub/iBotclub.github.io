@@ -1,8 +1,10 @@
 ---
-layout: article
+style: blog
+summary: "How an accelerometer, gyroscope and magnetometer work together to estimate orientation."
+date: 2017-12-21
+layout: articles
 title: Beginner's Guide to IMU
 comments: true
-author: Hemant Kumar, EE, Y14
 excerpt_separator: <!--more-->
 ---
 
@@ -24,8 +26,8 @@ In this blog post, I am only going to talk about my favorite sensor, inertial me
 
 As the name might suggest an IMU is capable of measuring orientation data and to achieve this it uses a combination of three sensors, namely Accelerometer, Gyroscope, and Magnetometer. Before moving on to how these work some definitions are necessary (yeah boring things):
 1.	Degree of Freedom (DOF) – number of the directions in which independent motion can occur (Source: Google)
-2.	Roll – Pitch – Yaw – I believe an image would explain this better. So here it is. For us roll axis will be X axis, the pitch will be along Y axis and yaw along the Z axis.
-![](https://image.shutterstock.com/z/stock-vector-aviation-concept-axis-of-movement-in-three-dimensional-space-roll-yaw-and-pitch-191329868.jpg)
+2.	Roll – Pitch – Yaw – Roll is rotation around the X axis, pitch around the Y axis and yaw around the Z axis.
+[Roll, pitch and yaw diagram](https://en.wikipedia.org/wiki/Flight_dynamics_(fixed-wing_aircraft))
 
 ### Accelerometer
 First, we’ll discuss accelerometer. Briefly, accelerometer measures and tells you the amount of force (acceleration) it is experiencing in X, Y and Z direction. Now, this data makes sense in orientation because of gravity. We know that if an object is not moving it will experience acceleration only due to gravity (neglect the other minimal forces). The direction of gravitational force is always same with respect to the earth’s frame but based on the orientation of IMU, it will experience different amount of acceleration along the three axes. These acceleration values can give us roll and pitch values.

@@ -1,27 +1,24 @@
 name: iBot IITM
 title: iBot IITM
 url: https://ibotclub.github.io
-# paginate: 5
-# paginate_path: "/blog/page:num/"
-plugins: 
-- jekyll-paginate
-
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
 markdown: kramdown
-
 kramdown:
- input: GFM
- auto_ids: true
- hard_wrap: false
-
+  input: GFM
+  auto_ids: true
 highlighter: rouge
-
-exclude: 
-  - "/docs"
+exclude:
+  - docs
   - vendor
-  - READY.md
-  - TEAM_PROJECTS_VISUAL_GUIDE.md
+  - node_modules
   - README.md
-  - VISUAL_SUMMARY.md
+  - REDESIGN_AUDIT.md
+  - package.json
+  - package-lock.json
+  - eleventy.config.js
+  - jekyll.yml
   - "*.zip"
-  
-destination: "docs/"
+destination: docs/

@@ -4,372 +4,45 @@ layout: default
 style: projects
 permalink: /projects/
 ---
-
-<head>
-  <link href="https://fonts.googleapis.com/css?family=Archivo+Black|DM+Sans:400,700&display=swap" rel="stylesheet">
-</head>
-
-<h1 class="current-projects-heading">Current Projects</h1>
-
-<div class="project-grid">
-  <div class="project-card" data-project="grasp">
-    <img src="{{ "/assets/images/grasp.jpg" | relative_url }}" alt="GRASP" class="project-img">
-    <button class="project-title">GRASP</button>
-    <div class="panel">
-      <p>In an age where intelligent robots are becoming increasingly relevant, Project GRASP aims to explore and
-        experiment with robotic foundation models for visuomotor policies in general-purpose robotic manipulation. The
-        team is building simulated and real-world setups for single-arm pick-and-place tasks, using cutting-edge AI to
-        develop end-to-end learning workflows. This not only allows for scalable, adaptable robotic control but also
-        offers hands-on exposure to frontier tech, making it a career-boosting learning ground in AI-driven robotics.
-      </p>
-      <button class="view-team-btn" onclick="openTeamModal('grasp')">View Team</button>
+{% assign builds = site.data.projects | default: projects %}
+{% assign previous = site.data.archive | default: archive %}
+<div class="wrap">
+  <header class="page-head">
+    <p class="label">2026–27</p><h1>Projects</h1>
+    <nav class="jump" aria-label="Project index">{% for build in builds %}<a href="#{{ build.id }}">{{ build.name }}</a>{% endfor %}<a href="#archive">Previous projects ↓</a></nav>
+  </header>
+  {% for build in builds %}
+  <article class="build" id="{{ build.id }}">
+    {% if build.image %}
+    <a class="demonstration" data-reel="{{ build.start }}" href="{{ '/assets/images/Projects -26-27/ibot-reel.mp4' | relative_url }}#t={{ build.start }}" aria-label="Play {{ build.name }} demonstration">
+      <img src="{{ build.image | relative_url }}" alt="{{ build.alt }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
+      <span>▶ &nbsp; Watch demo</span>
+    </a>
+    {% else %}
+    <figure class="network">
+      <svg viewBox="0 0 400 210" role="img" aria-label="Illustration of robots communicating with nearby peers">
+        <path d="M55 90L149 43 240 77 328 44 351 145 240 77 206 166 108 149 55 90M108 149L149 43 206 166 351 145M108 149L240 77"/>
+        <g><circle cx="55" cy="90" r="10"/><circle cx="149" cy="43" r="10"/><circle cx="240" cy="77" r="10"/><circle cx="328" cy="44" r="10"/><circle cx="351" cy="145" r="10"/><circle cx="206" cy="166" r="10"/><circle cx="108" cy="149" r="10"/></g>
+      </svg>
+      <figcaption>Concept diagram · Peer-to-peer ranging</figcaption>
+    </figure>
+    {% endif %}
+    <div><small>{{ build.field }}</small><h2>{{ build.name }}</h2><p>{{ build.brief }}</p>
+      <details><summary>Engineering notes</summary><p>{{ build.approach }}</p><p>{{ build.progress }}</p></details>
+      <p class="tech">{{ build.tools }}</p>
     </div>
-  </div>
-
-  <div class="project-card" data-project="pathblazer">
-    <img src="{{ "/assets/images/pathblazer.jpg" | relative_url }}" alt="PathBlazer" class="project-img">
-    <button class="project-title">PathBlazer</button>
-    <div class="panel">
-      <p>Indoor navigation without relying on maps is a core challenge in autonomous robotics, and Project PathBlazer
-        directly addresses this. The team is developing a robust robotic navigation system that uses reinforcement
-        learning and sensor fusion to adapt in real time to dynamic environments. The ultimate goal is to enable fast,
-        human-aware, and safe movement in unknown spaces – pushing the limits of mapless navigation while sharpening
-        members' skills in ROS2, CV, and system debugging.</p>
-      <button class="view-team-btn" onclick="openTeamModal('pathblazer')">View Team</button>
-    </div>
-  </div>
-
-  <div class="project-card" data-project="handy">
-    <img src="{{ "/assets/images/handy.jpg" | relative_url }}" alt="HANDy" class="project-img">
-    <button class="project-title">HANDy</button>
-    <div class="panel">
-      <p>With a growing need for dexterous and adaptive robotic manipulators, Project HANDy is developing a
-        precision-controlled robotic arm capable of performing complex tasks using advanced kinematics and automation.
-        The team is engineering an articulated system that integrates real-world flexibility and control, making it
-        suitable for a wide range of industrial and assistive tasks. Through this, members gain deep insights into core
-        robotics concepts, collaborative systems design, and real-time motion control.</p>
-      <button class="view-team-btn" onclick="openTeamModal('handy')">View Team</button>
-    </div>
-  </div>
-
-  <div class="project-card" data-project="morph">
-    <img src="{{ "/assets/images/morph.jpg" | relative_url }}" alt="MORPH" class="project-img">
-    <button class="project-title">MORPH</button>
-    <div class="panel">
-      <p>To tackle the challenges of adaptive grasping in unstructured environments, Project MORPH is working on a
-        gripper that utilizes both shape and force control. The team is engineering mechanical and software systems that
-        allow the gripper to modify its form dynamically, thereby improving grip reliability across diverse object
-        types. The project blends robotics hardware with smart sensing and control, giving team members comprehensive
-        exposure to robotics integration and real-world application.</p>
-      <button class="view-team-btn" onclick="openTeamModal('morph')">View Team</button>
-    </div>
-  </div>
-
-  <div class="project-card" data-project="biogrip">
-    <img src="{{ "/assets/images/biogrip.jpg" | relative_url }}" alt="BioGrip" class="project-img">
-    <button class="project-title">BioGrip</button>
-    <div class="panel">
-      <p>Project BioGrip merges biotechnology and robotics in a powerful collaboration aimed at improving lives. The
-        team is designing an EMG/EEG-controlled robotic arm that interprets brain and muscle signals to perform
-        real-time robotic arm control. This initiative empowers individuals with disabilities to interact with the
-        physical world more intuitively, while giving the team hands-on experience with biosignal processing, machine
-        learning for HMI, and advanced kinematic modeling.</p>
-      <button class="view-team-btn" onclick="openTeamModal('biogrip')">View Team</button>
-    </div>
-  </div>
+  </article>
+  {% endfor %}
+  <section class="block" id="archive">
+    <div class="section-head"><h2>Previous projects</h2></div>
+    {% for item in previous %}
+    <details class="past" id="{{ item.id }}">
+      <summary><img loading="lazy" src="{{ '/assets/images/' | append: item.image | relative_url }}" alt="">{{ item.name }}</summary>
+      <p>{{ item.description }}</p>
+      {% if item.team %}<button class="more" data-team="{{ item.id }}">Project team <span>↗</span></button>{% endif %}
+    </details>
+    {% endfor %}
+  </section>
 </div>
-
-<h1 class="previous-projects-heading">Previous Projects</h1>
-<div class="previous-projects-underline"></div>
-
-<div class="previous-projects-grid">
-  <div class="project-card" data-project="samvid">
-    <img src="{{ "/assets/images/samvid.jpg" | relative_url }}" alt="Samvid" class="project-img">
-    <button class="project-title">Samvid</button>
-    <div class="panel">
-      <p>In dynamic spaces like museums and malls, Samvid is envisioned as an autonomous humanoid robot designed to enhance user
-      navigation and engagement. Leveraging cutting-edge speech synthesis via innoguideGPT, seamless path planning, and
-      intuitive interfaces, it acts as a real-time guide and assistant. The project evaluates Samvid's efficiency in improving
-      user experience and accessibility in crowded indoor environments—positioning it as a future-ready service robot.</p>
-      <button class="view-team-btn" onclick="openTeamModal('samvid')">View Team</button>
-    </div>
-  </div>
-  
-  <div class="project-card" data-project="chetak">
-    <img src="{{ "/assets/images/chetak.jpg" | relative_url }}" alt="Chetak" class="project-img">
-    <button class="project-title">Chetak</button>
-    <div class="panel">
-      <p>Competing in the international Robocon 2025, Team Chetak focuses on building a technically advanced robot that can
-      autonomously navigate, execute precise mechanical tasks, and adapt strategy in real-time—all while adhering to strict
-      competition constraints. The project demands a high level of collaboration and engineering skill, and through this
-      challenge, the team hones its capabilities in systems design, optimization, and compliance under pressure.
-      </p>
-      <button class="view-team-btn" onclick="openTeamModal('chetak')">View Team</button>
-    </div>
-  </div>
-  
-  <div class="project-card">
-    <img src="{{ "/assets/images/cobalt.jpg" | relative_url }}" alt="Cobalt" class="project-img">
-    <button class="project-title">Cobalt</button>
-    <div class="panel">
-      <p>Project CoBALT sets out to redefine warehouse automation through modular, scalable robots that navigate autonomously and
-      collaborate in swarm-like behavior. The team has completed simulations involving three bots and successfully built one
-      working prototype, all engineered for efficient order handling and dynamic path planning. With a focus on swarm
-      intelligence and CV integration, CoBALT tackles real-world logistics by building bots that are responsive, adaptable,
-      and scalable.
-      </p>
-    </div>
-  </div>
-  
-  <div class="project-card">
-    <img src="{{ "/assets/images/praskash.png" | relative_url }}" alt="Mine" class="project-img">
-    <button class="project-title">Mine</button>
-    <div class="panel">
-      <p>In response to the risks faced during landmine disposal, Project M.I.N.E. proposes an intelligent robot designed to
-      autonomously detect and neutralize explosive threats. Unlike traditional manual methods, this system aims to drastically
-      reduce human involvement, ensuring safety through precise detection and timely neutralization. It's a high-impact,
-      research-driven initiative focused on saving lives and transforming security practices.</p>
-    </div>
-  </div>
-  
-  <div class="project-card">
-    <img src="{{ "/assets/images/krishika.jpg" | relative_url }}" alt="Krishika" class="project-img">
-    <button class="project-title">Krishika</button>
-    <div class="panel">
-      <p>Born from a challenge at the Inter-IIT Tech Meet, Krishaka evolved into a fully autonomous agricultural robot capable of
-      executing key tasks like weeding, ploughing, sowing, and fertilizing. Designed for marginal farmers, it combines
-      affordability with utility and has now progressed to a startup incubated under Nirmaan. The project aims to bring
-      robotic precision to traditional farming, improving yield, reducing labor, and empowering rural India</p>
-    </div>
-  </div>
-  
-  <div class="project-card">
-    <img src="{{ "/assets/images/amogh.jpg" | relative_url }}" alt="Amogh" class="project-img">
-    <button class="project-title">Amogh</button>
-    <div class="panel">
-      <p>Amogh is an autonomous underwater vehicle developed to push the boundaries of marine robotics. Created in under a year,
-      it competed at the Singapore Autonomous Underwater Vehicle Challenge, where it earned a remarkable 9th place among 30+
-      global teams. Through Amogh, the team mastered underwater navigation, sensor integration, and robustness—showcasing the
-      iBot Club's proficiency in real-world autonomous systems.</p>
-    </div>
-  </div>
-  
-  <div class="project-card">
-    <img src="{{ "/assets/images/beach-cleaning.jpg" | relative_url }}" alt="Beach Cleaning" class="project-img">
-    <button class="project-title">Beach Cleaning</button>
-    <div class="panel">
-      <p>The Beach Cleaning Bot addresses environmental waste on Chennai's coastlines with an autonomous robot designed to sieve
-      sand and collect trash while navigating independently. Developed through modular efforts in mechanics, navigation, and
-      electrical design, BCB integrates sonar sensors, GPS-based geo-fencing, and a Raspberry Pi brain to operate within
-      defined beach zones. Its mission: to preserve natural beauty through automation while minimizing environmental
-      disruption.
-      </p>
-    </div>
-  </div>
-</div>
-
-<!-- Project Team Modal -->
-<div class="project-team-modal" id="teamModal">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeTeamModal()">&times;</button>
-    <h2 id="modalProjectName">Project Team</h2>
-    <div id="modalTeamContent"></div>
-  </div>
-</div>
-
-<script>
-  // Modern accordion functionality for project cards
-  document.addEventListener('DOMContentLoaded', () => {
-    const projectCards = document.querySelectorAll('.project-card');
-    
-    projectCards.forEach(card => {
-      const button = card.querySelector('.project-title');
-      const panel = card.querySelector('.panel');
-      
-      if (button && panel) {
-        button.addEventListener('click', () => {
-          // Toggle expanded state
-          const isExpanded = card.classList.contains('expanded');
-          
-          // Close all other cards
-          projectCards.forEach(otherCard => {
-            if (otherCard !== card) {
-              otherCard.classList.remove('expanded');
-            }
-          });
-          
-          // Toggle current card
-          if (!isExpanded) {
-            card.classList.add('expanded');
-            button.setAttribute('aria-expanded', 'true');
-          } else {
-            card.classList.remove('expanded');
-            button.setAttribute('aria-expanded', 'false');
-          }
-        });
-        
-        // Set initial aria attributes
-        button.setAttribute('aria-expanded', 'false');
-        button.setAttribute('role', 'button');
-      }
-    });
-  });
-
-  // Project team data structure (this would come from your YAML in production)
-  const projectTeams = {
-    grasp: {
-      name: "GRASP",
-      leads: [
-        { name: "Project Lead 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Project Lead 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ],
-      members: [
-        { name: "Member 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 3", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 4", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ]
-    },
-    pathblazer: {
-      name: "PathBlazer",
-      leads: [
-        { name: "Project Lead 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Project Lead 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ],
-      members: [
-        { name: "Member 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 3", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 4", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ]
-    },
-    handy: {
-      name: "HANDy",
-      leads: [
-        { name: "Project Lead 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Project Lead 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ],
-      members: [
-        { name: "Member 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 3", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 4", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ]
-    },
-    morph: {
-      name: "MORPH",
-      leads: [
-        { name: "Project Lead 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Project Lead 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ],
-      members: [
-        { name: "Member 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 3", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 4", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ]
-    },
-    biogrip: {
-      name: "BioGrip",
-      leads: [
-        { name: "Project Lead 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Project Lead 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ],
-      members: [
-        { name: "Member 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 3", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 4", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ]
-    },
-    samvid: {
-      name: "Samvid",
-      leads: [
-        { name: "Project Lead 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Project Lead 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ],
-      members: [
-        { name: "Member 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 3", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 4", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ]
-    },
-    chetak: {
-      name: "Chetak",
-      leads: [
-        { name: "Project Lead 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Project Lead 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ],
-      members: [
-        { name: "Member 1", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 2", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 3", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" },
-        { name: "Member 4", email: "placeholder@smail.iitm.ac.in", image: "placeholder.jpg", linkedin: "" }
-      ]
-    }
-  };
-
-  function openTeamModal(projectId) {
-    const modal = document.getElementById('teamModal');
-    const projectData = projectTeams[projectId];
-    
-    if (!projectData) return;
-    
-    document.getElementById('modalProjectName').textContent = `${projectData.name} Team`;
-    
-    let content = '';
-    
-    // Add Leads Section
-    if (projectData.leads && projectData.leads.length > 0) {
-      content += '<div class="team-section"><h3>Project Leads</h3><div class="team-grid">';
-      projectData.leads.forEach(member => {
-        content += createMemberCard(member);
-      });
-      content += '</div></div>';
-    }
-    
-    // Add Members Section
-    if (projectData.members && projectData.members.length > 0) {
-      content += '<div class="team-section"><h3>Team Members</h3><div class="team-grid">';
-      projectData.members.forEach(member => {
-        content += createMemberCard(member);
-      });
-      content += '</div></div>';
-    }
-    
-    document.getElementById('modalTeamContent').innerHTML = content;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function createMemberCard(member) {
-    const linkedinLink = member.linkedin ? 
-      `<a href="${member.linkedin}" target="_blank" class="linkedin-link">LinkedIn</a>` : '';
-    
-    return `
-      <div class="team-card">
-        <img src="{{ site.baseurl }}/assets/images/project_members/${member.image}" alt="${member.name}" onerror="this.src='{{ site.baseurl }}/assets/images/placeholder.jpg'">
-        <h4>${member.name}</h4>
-        <p>${member.email}</p>
-        ${linkedinLink}
-      </div>
-    `;
-  }
-
-  function closeTeamModal() {
-    const modal = document.getElementById('teamModal');
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  // Close modal on escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeTeamModal();
-  });
-
-  // Close modal on background click
-  document.getElementById('teamModal').addEventListener('click', (e) => {
-    if (e.target.id === 'teamModal') closeTeamModal();
-  });
-</script>
+{% include reel.html %}
+{% include teams.html %}

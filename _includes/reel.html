@@ -1,0 +1,5 @@
+<dialog id="reel" aria-label="Project reel">
+  <form method="dialog"><strong>iBot project reel</strong><button class="square" aria-label="Close video">×</button></form>
+  <video controls playsinline preload="none" aria-label="Project demonstrations" src="{{ '/assets/images/Projects -26-27/ibot-reel.mp4' | relative_url }}"></video>
+  <div class="chapters">{% for build in builds %}{% if build.start != nil %}<button data-reel="{{ build.start }}">{{ build.name }}</button>{% endif %}{% endfor %}</div>
+</dialog>

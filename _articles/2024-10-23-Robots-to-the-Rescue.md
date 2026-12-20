@@ -1,23 +1,25 @@
 ---
-layout: post
+style: blog
+summary: "A guide to space robots, from orbiting manipulators to the rovers that explore Mars."
+date: 2024-10-23
+layout: articles
 title: Robots to the Rescue
 comments: true
-author: M Kirthiga, IITK, AE, Y23
 excerpt_separator: <!--more-->
 ---
 
-#### Exploring Space Like Never Before
+## Exploring Space Like Never Before
 
 Imagine you’re on a mission, trying to fix something crucial, and it’s like Monday-level bad. You drop the wrench for the hundredth time and are about ready to lose it. **But just like SpaceX’s giant “chopsticks” catching rockets mid-air with flawless precision, robots swoop in to save the day!** Instead of stressing, you’re watching them take over while you sip your coffee (or maybe some cosmic-colored space juice). These machines don’t complain — they just get the job done. Now, they’re in your place, navigating the unforgiving terrain, tackling tasks no human could safely handle. It’s the ultimate dream team, pushing exploration to new heights.
 <!--more-->
 
 Space exploration has evolved beyond human astronauts and spacecraft. Today, robots are at the forefront, pushing the boundaries of what we can achieve in space. These machines are designed to handle the harsh, unforgiving environments of space, making them essential to future exploration missions.
 
-#### 1.1 Scope
+## 1.1 Scope
 
 A specific kind of robot known as a “space robot” may carry out tasks in space such as space exploration, external vehicle operations, scientific research, and other tasks that humans cannot perform. The conventional methods of space travel, on-orbit building, on-orbit maintenance, and planetary exploration are progressively being replaced by space robots. It is a crucial means of enabling both manned and unmanned space flights in the future. Since space robots will be operating in an environment that is very different from Earth, designing, fabricating, and controlling these devices will be difficult.
 
-#### 1.2 What are the basic roles of Space Robots?
+## 1.2 What are the basic roles of Space Robots?
 
 **Exploring:** Robots can explore planets, moons, and asteroids, and gather data from previously unexplored areas like Curiosity and Perseverance
 
@@ -35,13 +37,13 @@ A specific kind of robot known as a “space robot” may carry out tasks in spa
 
 **Transmitting data:** Robots can transmit real-time data to a science base.
 
-#### 1.3 What are the main areas of interest in space robots development?
+## 1.3 What are the main areas of interest in space robots development?
 
 According to the Space Robotics Technical Committee of [IEEE Robotics and Automation Society](https://www.ieee-ras.org/). The two main areas of interest are Microgravity and Planetary Robotics.
 
 The Space Robotics Technical Committee has two main areas of interest: Microgravity and Planetary Robotics. Microgravity Robotics includes manipulation and mobility for scenarios such as International Space Station (ISS) operations and satellite servicing. Planetary Robot systems address scenarios such as Mars and lunar exploration using manipulation or mobility on or near the surface. Some scenarios, such as asteroid and comet exploration, have environments with low gravity which may blur the distinctions between these categories.
 
-#### 1.3.1 Microgravity Robotics
+## 1.3.1 Microgravity Robotics
 
 When large space mechanisms such as satellite antennae work in space, they are in the microgravity environment.
 
@@ -108,7 +110,7 @@ The robot is capable of gently grasping fragile equipment without endangering it
 
 This multi-talented robot can ride on the end of Canadarm2 to move from worksite to worksite or be ferried on the Mobile Base System. Dextre can work almost anywhere on the ISS.
 
-#### 1.3.2 Planetary Robotics
+## 1.3.2 Planetary Robotics
 
 Like space, other planets than Earth are hostile environments too, and sending astronauts to explore them has so far been too risky. Once again robots are the best choice to overcome this impediment. For example, many of the things we know about Mars have been discovered by Mars Rovers that autonomously move and investigate this planet’s surface.
 
@@ -210,7 +212,7 @@ The landing site is within the Von Kármán crater(180 km or 110 mi diameter) in
 
 · Distance driven: 1.596 km (0.992 mi) as of 4 May 2024[7]
 
-#### 1.3.3 Orbital Robotics
+## 1.3.3 Orbital Robotics
 
 Because the space industry produces gear that is incredibly sensitive and sophisticated, many jobs related to satellite repair and operations aboard the International Space Station are difficult for humans to perform. In addition, space is a hostile environment, thus this task can be risky or insufficient for us. Robotic solutions are an excellent option for resolving these complex issues. Certain jobs that need to be completed in space are urgent and repeated, in addition to being hazardous and challenging procedures. With these, robots might be helpful as well.
 
@@ -352,7 +354,7 @@ The NEAR spacecraft was designed to study the asteroid Eros from close orbit for
 5. Laser Rangefinder (NLR)
 6. Radio Science and Gravimetry Experiment
 
-#### 1.4 The Future of Space Robotics
+## 1.4 The Future of Space Robotics
 Space robotics is poised to revolutionize how we explore and operate beyond Earth. As we push farther into the cosmos, robots will become essential for tasks humans can’t perform or where human presence is limited. Future robotics will be more autonomous, intelligent, and capable of adapting to dynamic environments, whether on distant planets, in microgravity environments, or orbiting Earth. From exploring Mars and mining asteroids to building habitats and servicing satellites, these advanced machines will shape the future of space exploration, extending human reach across the solar system.
 
 When it comes to planetary robotics, future planetary robots will go beyond surface exploration, advancing in autonomy and scientific capability. For example, NASA’s Dragonfly mission (2027) will send a rotorcraft to Titan (Saturn’s moon), where it will fly across diverse landscapes autonomously, analyzing the environment and searching for signs of life.
@@ -363,10 +365,10 @@ NASA’s OSAM-1 (On-Orbit Servicing, Assembly, and Manufacturing-1) mission will
 
 Asteroid mining and exploration are future frontiers for robotic technology. Missions like NASA’s DART (Double Asteroid Redirection Test) have already demonstrated the potential for robotic systems to alter the course of near-Earth objects. Future asteroid robots will not only conduct sample collection but also mine asteroids for valuable resources such as water, metals, and rare minerals.
 
-#### 1.5 Conclusion
+## 1.5 Conclusion
 The future of space robotics is bright, with advancements in autonomy, artificial intelligence, and robotics technology enabling missions that were once thought impossible. These machines will serve as humanity’s tools for exploring, building, and operating in space, ultimately expanding our presence beyond Earth and unlocking the potential of the solar system. From planetary surfaces to orbiting satellites, microgravity environments, and asteroid mining, robotics will play a critical role in shaping the next era of space exploration.
 
-#### 1.6 References
+## 1.6 References
 [NASA’s robotics advancements are showcased in several programs​](https://ntrs.nasa.gov/api/citations/19880013835/downloads/19880013835.pdf)
 
 For detailed insights, refer to works like [this one on NASA robots](https://en.wikipedia.org/wiki/List_of_NASA_robots)

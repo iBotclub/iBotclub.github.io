@@ -1,51 +1,31 @@
 ---
-title: reward-rush 2025-26
+title: Reward Rush
 layout: default
 style: reward-rush
 permalink: /event/reward-rush/
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REWARD RUSH Leaderboard</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-    <div class="container reward-rush-page">
-        <!-- Header -->
-        <header class="headerL">
-            <div class="headerL-content">
-                <div class="logo-section">
-                    <div class="logo-placeholder">
-                        <img src="IBOT LOGOOO.png" alt="IBOT Logo" class="logo-img">
-                    </div>
-                    <div class="title-sectionL">
-                        <h1>REWARD RUSH</h1>
-                        <p class="subtitle">Reinforcement Learning Challenge 2025</p>
-                    </div>
-                </div>
-                <button id="adminBtn" class="admin-btn" style="display: none;">Admin Login</button>
-            </div>
-        </header>
-
-        <!-- Leaderboard -->
+<div class="wrap block reward-rush-page">
+    <a class="more" href="{{ '/events/' | relative_url }}">← Events</a>
+    <header class="page-head">
+        <p class="label">Reinforcement learning challenge / 2025</p>
+        <h1>Reward Rush</h1>
+        <p id="sampleNotice" hidden>Sample leaderboard for the challenge. The names and scores below are examples.</p>
+        <button id="adminBtn" class="admin-btn" style="display:none">Admin Login</button>
+    </header>
+    <!-- Leaderboard -->
         <div class="leaderboard-section">
             <div class="leaderboard-header">
-                <h2>Top 10 Teams</h2>
+                <h2>Leaderboard</h2>
                 <div style="display: flex; gap: 0.5rem; align-items: center;">
-                    <button id="refreshDataBtn" class="view-all-btn" style="background: transparent; border: 2px solid #8b5cf6; color: #8b5cf6;" title="Refresh data from server">
-                        🔄 Refresh
+                    <button id="refreshDataBtn" class="view-all-btn"  title="Refresh data from server">
+                        Refresh
                     </button>
-                    <button id="viewAllBtn" class="view-all-btn">View Full Leaderboard</button>
+                    <button id="viewAllBtn" class="view-all-btn">All teams</button>
                 </div>
             </div>
 
             <div id="lastUpdatedSection" class="last-updated-banner" style="display: none;">
-                <span class="label">Last sync:</span>
+                <span class="label">Updated</span>
                 <span id="lastUpdatedLabel" class="value">--</span>
             </div>
             
@@ -70,11 +50,11 @@ permalink: /event/reward-rush/
     </div>
 
     <!-- Full Leaderboard Modal -->
-    <div id="fullLeaderboardModal" class="modal">
+    <dialog id="fullLeaderboardModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Full Leaderboard</h2>
-                <button class="close-btn" id="closeFullLeaderboard">&times;</button>
+                <button class="close-btn" aria-label="Close" id="closeFullLeaderboard">&times;</button>
             </div>
             <div class="modal-body">
                 <!-- Search Bar -->
@@ -83,8 +63,8 @@ permalink: /event/reward-rush/
                         <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M17.5 17.5L13.875 13.875M15.8333 9.16667C15.8333 12.8486 12.8486 15.8333 9.16667 15.8333C5.48477 15.8333 2.5 12.8486 2.5 9.16667C2.5 5.48477 5.48477 2.5 9.16667 2.5C12.8486 2.5 15.8333 5.48477 15.8333 9.16667Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                         </svg>
-                        <input type="text" id="searchInput" placeholder="Search by team name or ID..." class="search-input">
-                        <button id="clearSearch" class="clear-btn" style="display: none;">×</button>
+                        <input type="text" id="searchInput" aria-label="Search teams" placeholder="Search by team name or ID..." class="search-input">
+                        <button id="clearSearch" aria-label="Clear search" class="clear-btn" style="display: none;">×</button>
                     </div>
                     <div id="searchResult" class="search-result" style="display: none;"></div>
                 </div>
@@ -93,14 +73,14 @@ permalink: /event/reward-rush/
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Admin Login Modal -->
-    <div id="adminModal" class="modal">
+    <dialog id="adminModal" class="modal">
         <div class="modal-content modal-small">
             <div class="modal-header">
                 <h2>Admin Login</h2>
-                <button class="close-btn" id="closeAdminModal">&times;</button>
+                <button class="close-btn" aria-label="Close" id="closeAdminModal">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="adminLoginForm">
@@ -112,14 +92,14 @@ permalink: /event/reward-rush/
                 </form>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Admin Panel Modal -->
-    <div id="adminPanelModal" class="modal">
+    <dialog id="adminPanelModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Admin Panel</h2>
-                <button class="close-btn" id="closeAdminPanel">&times;</button>
+                <button class="close-btn" aria-label="Close" id="closeAdminPanel">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="admin-actions">
@@ -180,8 +160,6 @@ permalink: /event/reward-rush/
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <script src="script.js?v=3.0"></script>
-</body>
-</html>

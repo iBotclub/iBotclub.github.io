@@ -1,0 +1,12 @@
+{% assign roster = site.data.project_members_25_26 | default: project_members_25_26 %}
+{% for item in previous %}{% if item.team %}
+<dialog id="team-{{ item.id }}" class="roster" aria-labelledby="title-{{ item.id }}">
+  <form method="dialog"><h3 id="title-{{ item.id }}">{{ item.name }} team</h3><button class="square" aria-label="Close team">×</button></form>
+  {% for person in roster %}{% if person.project_id == item.id %}
+    <p>{{ person.role }} · <a href="mailto:{{ person.email }}">{{ person.name }}</a>
+      {% if person.linkedin %}<a href="{{ person.linkedin }}">LinkedIn ↗</a>{% endif %}</p>
+  {% endif %}{% endfor %}
+  <p>For team contacts and questions about {{ item.name }}, <a href="mailto:ibot_cfi@smail.iitm.ac.in?subject={{ item.name | url_encode }}">email iBot ↗</a></p>
+  <a class="more" href="{{ '/team/' | relative_url }}#members">Club directory →</a>
+</dialog>
+{% endif %}{% endfor %}

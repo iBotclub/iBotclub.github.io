@@ -1,65 +1,51 @@
-- title: "SAMVID – Best Hardware Project, CFI Open House"
-  description: "SAMVID is a museum guide robot developed in collaboration with OP Jindal Global University, tailored for their Constitution Museum. The robot intelligently navigates and interacts with visitors to provide curated information. It was awarded the Best Hardware Project at the CFI Open House, reflecting excellence in both design and real-world application."
+- id: samvid
   year: 2023
-  image: "samvid.jpg"
-  link: ""
-
-- title: "Team Chetak – AAKRUTI Global (Runner-Up)"
-  description: "Team Chetak secured the 1st Runner-Up position at AAKRUTI Global, a prestigious international design competition organized by Dassault Systèmes (SolidWorks). The team presented an innovative mechanical solution and was awarded a trophy, goodies, and $800 in prize money, competing against teams from around the world."
+  title: Best Hardware Project at CFI Open House
+  description: The SAMVID team worked with O.P. Jindal Global University to build a guide for its Constitution Museum. The robot navigates the museum and answers visitors’ questions about the exhibits.
+  image: samvid.jpg
+  featured: true
+  project: samvid
+- id: aakruti
   year: 2023
-  image: "aakruti.jpg"
-  link: ""
-
-- title: "Team Chetak – DD Robocon"
-  description: "Team Chetak qualified for India’s nationally acclaimed DD Robocon by clearing the initial evaluation round with an impressive score of 91/100. This robotics event, conducted by Doordarshan, challenges participants to build robots that meet rigorous performance and thematic requirements."
+  title: First runner-up at AAKRUTI Global
+  description: Team Chetak received a trophy and $800 for its mechanical design in the international competition organised by Dassault Systèmes.
+  project: chetak
+- id: qualification
   year: 2023
-  image: "ddrobocon.jpg"
-  link: ""
-
-- title: "Limca Book Record – 2018"
-  description: "A historic achievement where 45 floor-cleaning robots were built and deployed simultaneously to clean the entire CFI workspace. The feat involved the collaboration of over 400 participants and earned recognition in the Limca Book of Records for its scale, coordination, and impact."
-  year: 2018
-  image: "limca2018.jpg"
-  link: ""
-
-- title: "Project Artemis Patent – 2017"
-  description: "Project Artemis focused on the development of a Rail Road Crack Detection Robot using advanced sensor fusion techniques. It autonomously travels along railway tracks and identifies internal structural cracks, significantly enhancing rail safety. The technology was patented, underlining its innovation and practical significance."
-  year: 2017
-  image: "artemis2017.jpg"
-  link: ""
-
-- title: "Gujarat Robofest"
-  description: "Participated in Gujarat Robofest with a self-balancing, line-following robot capable of handling turns and variable speeds autonomously. The robot progressed to Stage 2 of the competition, demonstrating strong fundamentals in embedded systems and autonomous robotics."
-  year: 2016
-  image: "gujaratrobofest.jpg"
-  link: ""
-
-- title: "Robocon National Champions – 2009"
-  description: "The team emerged as the national champions at DD Robocon 2009, one of India’s most elite inter-collegiate robotics contests. The victory reflected exceptional mechanical engineering, electronics integration, and strategic problem-solving under time pressure."
-  year: 2009
-  image: "robocon2009.jpg"
-  link: ""
-
-- title: "Robocon 'Green Planet' Award"
-  description: "Received special recognition at Robocon for building an environmentally sustainable robotic system. The project incorporated eco-friendly design practices and low-energy components, aligning robotics with green technology goals. The exact year of the award is unspecified."
-  year: 2009
-  image: "greenplanet.jpg"
-  link: ""
-
-- title: "DRDO Student Robot Challenge – 2008 (2nd Place)"
-  description: "Earned 2nd place in the prestigious DRDO Student Robot Challenge, showcasing innovation in tactical robotics. The competition encouraged participants to solve real-world defense problems through autonomous solutions, and the team was commended for their system’s reliability and adaptability."
-  year: 2008
-  image: "drdo2008.jpg"
-  link: ""
-
-- title: "International Aerial Robotics Competition – 2010"
-  description: "Won the international award for best image-processing algorithm at the Aerial Robotics Competition. The algorithm enabled the drone to accurately interpret visual data in real-time, contributing significantly to the field of aerial autonomy and robotic vision."
-  year: 2010
-  image: "aerial2010.jpg"
-  link: ""
-
-- title: "Krishaka Agri Startup – 2022"
-  description: "Krishaka is an agri-tech startup led by the iBot team, focusing on robotics-driven farming automation. The project aims to support Indian agriculture by developing cost-effective, scalable solutions for crop monitoring, planting, and precision irrigation using autonomous systems."
+  title: DD Robocon qualification
+  description: Team Chetak scored 91 out of 100 in the first evaluation round of the national robotics competition.
+  project: chetak
+- id: krishaka
   year: 2022
-  image: "krishaka2022.jpg"
-  link: ""
+  title: Krishaka enters incubation
+  description: An Inter IIT Tech Meet project grew into an agricultural robotics startup incubated at Nirmaan. The team developed a robot for planting, weeding and fertilising small farms.
+  project: krishika
+- id: limca
+  year: 2018
+  title: 45 cleaning robots set a Limca Book record
+  description: More than 400 participants built 45 floor-cleaning robots and ran them simultaneously across the CFI workspace. The effort earned a place in the Limca Book of Records.
+  featured: true
+- id: artemis
+  year: 2017
+  title: Patent for Project Artemis
+  description: The team patented a robot that travels along railway tracks and combines readings from multiple sensors to detect internal cracks in the rails.
+- id: robofest
+  year: 2016
+  title: Second stage at Gujarat Robofest
+  description: A self-balancing robot followed a line through turns and changes in speed, advancing to the second stage of the competition.
+- id: aerial
+  year: 2010
+  title: Best image processing algorithm
+  description: The International Aerial Robotics Competition recognised the team’s algorithm for interpreting images in real time on a drone.
+- id: robocon
+  year: 2009
+  title: DD Robocon national champions
+  description: The IIT Madras team won the Indian championship at DD Robocon, the intercollegiate robot competition organised by Doordarshan.
+  featured: true
+- id: drdo
+  year: 2008
+  title: Second place at the DRDO Student Robot Challenge
+  description: The team finished second in the challenge for autonomous robots designed for defence applications.
+- id: green
+  title: Robocon Green Planet Award
+  description: Robocon recognised the team for reducing the energy use of its robot through component selection and design. The club archive does not specify the year.

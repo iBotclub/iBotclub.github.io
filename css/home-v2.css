@@ -1,0 +1,328 @@
+/*=========================================
+  iBot Club IITM — Editorial / Lab Layout
+=========================================*/
+
+/* Navbar Red Theme Override */
+.navbar, header.site-header {
+  background: rgba(10, 10, 12, 0.92) !important;
+  border-bottom: 1px solid rgba(225, 29, 72, 0.35) !important;
+  backdrop-filter: blur(10px);
+}
+
+.nav-link {
+  color: #d4d4d8 !important;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #e11d48 !important;
+}
+
+.lab-main {
+  background-color: #0a0a0c;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(225, 29, 72, 0.12), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  color: #f4f4f5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.lab-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.lab-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: #e11d48;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+/* Hero: Split Editorial + Reel */
+.lab-hero {
+  padding: 7rem 0 4.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lab-hero-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.25fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.lab-hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.lab-hero-sub {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: #a1a1aa;
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-bottom: 2.75rem;
+}
+
+.lab-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.375rem;
+  background: #e11d48;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.lab-btn-primary:hover {
+  background: #be123c;
+}
+
+.lab-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.375rem;
+  background: transparent;
+  color: #f4f4f5;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.lab-btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lab-metrics {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lab-metric-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.lab-metric-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #71717a;
+  letter-spacing: 0.02em;
+  margin-top: 0.25rem;
+}
+
+.lab-hero-media {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #111114;
+}
+
+.lab-hero-media video {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.lab-media-caption {
+  padding: 0.625rem 0.875rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Section Shared */
+.lab-section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lab-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.lab-section-head h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.lab-link-more {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  color: #a1a1aa;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 2px;
+}
+
+.lab-link-more:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Builds Grid (26-27) */
+.lab-builds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.lab-build-card {
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease;
+}
+
+.lab-build-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.lab-build-card.wide {
+  grid-column: span 2;
+}
+
+.lab-build-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+  background: #060608;
+}
+
+.lab-build-body {
+  padding: 1.25rem;
+}
+
+.lab-build-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: #e11d48;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.lab-build-body h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+}
+
+.lab-build-body p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+/* About Split */
+.lab-about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.lab-about-text p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #a1a1aa;
+  margin-bottom: 1.25rem;
+}
+
+.lab-about-text strong {
+  color: #f4f4f5;
+}
+
+.lab-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.lab-pillar {
+  padding: 1.25rem;
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+
+.lab-pillar h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 0.35rem;
+}
+
+.lab-pillar p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .lab-hero-grid,
+  .lab-about-grid,
+  .lab-builds-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-build-card.wide {
+    grid-column: span 1;
+  }
+  .lab-hero-media video {
+    height: 300px;
+  }
+}
