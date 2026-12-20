@@ -36,7 +36,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("blog/blog_1");
   eleventyConfig.addPassthroughCopy("blog/images");
   eleventyConfig.addPassthroughCopy("tutorials");
-  eleventyConfig.addPassthroughCopy("event/reward-rush/*.{js,json,png}");
+  eleventyConfig.addPassthroughCopy("event/reward-rush/*.png");
   eleventyConfig.ignores.add("docs/**");
 
   // Jekyll URL filters
